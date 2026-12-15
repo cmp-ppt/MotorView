@@ -406,7 +406,7 @@ function llenarSolicitudes() {
       <td>${esc(s.faena_origen)}<span class="flecha">→</span><b>${esc(s.faena_destino)}</b></td>
       <td><b>${esc(nombreDe(s.solicitada_por))}</b><small>${esc(recorte(s.motivo, 90))}</small></td>
       <td><span class="tagacc" style="--c:${e[1]}">${esc(e[0])}</span>${acc ? '<br><span class="aviso">Requiere tu acción</span>' : ''}</td></tr>`;
-  }).join('') : `<tr><td colspan="5" class="empty">${SOL.length ? 'Sin solicitudes con estos filtros' : 'Aún no hay solicitudes. Para pedir un motor de otra faena, ábrelo desde Inventario y usa “Solicitar reserva”.'}</td></tr>`;
+  }).join('') : `<tr><td colspan="5" class="empty">${SOL.length ? 'Sin solicitudes con estos filtros' : 'Aún no hay solicitudes. Para pedir un motor de otra faena, ábrelo desde Inventario y usa “Solicitar este motor”.'}</td></tr>`;
   $$('#solTb tr[data-sol]').forEach(r => r.onclick = () => abrirSolicitud(+r.dataset.sol));
 }
 async function renderSolicitudes() {
@@ -420,7 +420,7 @@ async function renderSolicitudes() {
   <div class="card camhead"><div><h3>Solicitudes de motores entre faenas</h3><div class="sub" style="margin:0">Una faena pide un motor (en taller o de repuesto) que está en otra. El responsable de la faena que lo tiene aprueba o rechaza; al aprobar, el motor queda reservado hasta su entrega.${n ? ` <b>${n} requiere${n > 1 ? 'n' : ''} tu acción.</b>` : ''}</div></div>
     <div class="camact"><button class="btn sec" id="solAct">Actualizar</button></div></div>
   <div class="card"><h3 style="margin:0">Responsables por faena</h3>
-    <div class="respg">${faenasConMotores().sort().map(f => { const r = respDe(f); return `<div><b>${esc(f)}</b>${r.length ? `<span>${esc(r.join(' · '))}</span>` : '<span class="sin">Sin responsable: resuelve un administrador</span>'}</div>`; }).join('')}</div></div>
+    <div class="respg">${[...new Set([...faenasConMotores(), ...RESP.map(r => r.faena)])].sort().map(f => { const r = respDe(f); return `<div><b>${esc(f)}</b>${r.length ? `<span>${esc(r.join(' · '))}</span>` : '<span class="sin">Sin responsable: resuelve un administrador</span>'}</div>`; }).join('')}</div></div>
   <div class="tools" style="margin-top:14px">
     ${[['abiertas', `Abiertas (${abiertas})`], ['cerradas', 'Cerradas'], ['todas', 'Todas']].map(([k, t]) => `<button class="chip ${solF.filtro === k ? 'on' : ''}" data-sf="${k}">${t}</button>`).join('')}
     <input class="chip ${solF.q ? 'on' : ''}" id="solQ" placeholder="Buscar motor, faena o motivo…" value="${esc(solF.q)}" style="width:230px">
